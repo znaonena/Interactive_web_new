@@ -1,0 +1,231 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f7faff;
+  background: #182e49;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0%, #3a6281 0%, #28445f 39%, #182e49 82%);
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid #b7e6ff; outline-offset: 4px; }
+
+.page-header, .page-content {
+  width: min(100% - 48px, 1160px);
+  margin-inline: auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: max(20px, env(safe-area-inset-top));
+}
+
+.home-link, .board-actions button {
+  padding: 10px 16px;
+  border: 1px solid #ffffff66;
+  border-radius: 999px;
+  background: #1025387a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-link:hover, .board-actions button:hover:not(:disabled) { background: #102538bf; }
+.home-link span { margin-right: 5px; }
+.site-name { font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+
+.page-content { padding-block: clamp(38px, 7vw, 88px) 64px; }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 74px); letter-spacing: -.07em; line-height: 1.08; }
+.page-description { margin: 13px 0 29px; color: #d9e7f4; line-height: 1.6; }
+
+.guestbook-layout {
+  display: grid;
+  grid-template-columns: minmax(245px, .9fr) minmax(0, 2.5fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: start;
+}
+
+.composer {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid #bfd6f047;
+  border-radius: 20px;
+  background: #112a41ba;
+}
+
+.composer h2, .board-header h2 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+.composer fieldset { min-width: 0; margin: 20px 0 0; padding: 0; border: 0; }
+.composer label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.composer input, .composer textarea {
+  display: block;
+  width: 100%;
+  margin: 0 0 17px;
+  padding: 11px 12px;
+  border: 1px solid #c5ddf266;
+  border-radius: 10px;
+  background: #0c2236;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.composer textarea { min-height: 116px; resize: vertical; }
+.composer ::placeholder { color: #aebed0; }
+#submit-note {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4f2fa;
+  color: #16314a;
+  font-weight: 800;
+}
+
+#submit-note:hover:not(:disabled) { background: #fff; }
+.form-status { margin: 0; color: #d8ecd9; font-size: 13px; line-height: 1.55; }
+.form-status:not(:empty) { margin-top: 12px; }
+.form-status[data-error] { color: #ffcfbd; }
+
+.chalkboard {
+  position: relative;
+  min-width: 0;
+  min-height: 438px;
+  padding: clamp(23px, 4vw, 36px);
+  border: 7px solid #59716d;
+  border-bottom: 13px solid #677e78;
+  border-radius: 9px;
+  background:
+    repeating-conic-gradient(#fff0 0% 25%, #eee9d608 0% 50%) 50% / 4px 5px,
+    radial-gradient(ellipse at 22% 25%, #65837345, transparent 62%),
+    radial-gradient(ellipse at 78% 78%, #496c5980, transparent 59%),
+    #213d34;
+  box-shadow: inset 0 0 0 1px #86a69955, inset 0 2px 25px #101d19a0, 0 15px 32px #111f3445;
+  color: #f1f0e5;
+}
+
+.chalkboard::after {
+  position: absolute;
+  right: 22px;
+  bottom: -7px;
+  width: 36px;
+  height: 6px;
+  border-radius: 2px 4px 3px 1px;
+  background: #eee9d9;
+  box-shadow: -50px 1px 0 #e9caa5, 0 1px 3px #1925208c;
+  content: '';
+  pointer-events: none;
+}
+
+.board-header h2 {
+  position: relative;
+  width: fit-content;
+  padding-bottom: 11px;
+  color: #f1ecda;
+  font-family: 'Nanum Pen Script', 'Segoe Print', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  text-shadow: 1px 1px #e5e0c74d;
+}
+
+.board-header h2::after {
+  position: absolute;
+  inset: auto 0 3px -2px;
+  height: 4px;
+  border-top: 2px solid #e5e0c8ae;
+  border-radius: 42% 52% 0 0;
+  transform: rotate(-3deg);
+  content: '';
+}
+
+.board-status { margin: 22px 0 4px; color: #e2ece1; font-size: 14px; line-height: 1.55; }
+.board-status:empty { display: none; }
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 175px), 1fr));
+  gap: 22px 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-grid:empty { display: none; }
+.note {
+  --paper: #fff0ac;
+  --tilt: -1.4deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 151px;
+  padding: 22px 15px 14px;
+  scroll-margin-block-start: 16px;
+  border-radius: 2px 2px 10px 2px;
+  background: linear-gradient(180deg, #3d2d2911, transparent 24px), var(--paper);
+  box-shadow: 2px 5px 10px #101f1880;
+  color: #272f2b;
+  overflow-wrap: anywhere;
+  transform: rotate(var(--tilt));
+}
+
+.note[data-color='1'] { --paper: #c9ead9; --tilt: 1.6deg; }
+.note[data-color='2'] { --paper: #f9d5c5; --tilt: -1deg; }
+.note[data-color='3'] { --paper: #d9e8fa; --tilt: 1.15deg; }
+.note::before {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #59766a;
+  box-shadow: inset 1px 1px 1px #f7fff78c, 1px 2px 2px #1c332161;
+  content: '';
+}
+
+.note-message {
+  margin: 0 0 15px;
+  font-family: 'Nanum Pen Script', 'Segoe Print', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 23px;
+  line-height: 1.2;
+  white-space: pre-wrap;
+}
+
+.note-author { display: block; color: #2d453d; font-size: 13px; }
+.note-date { display: block; margin-top: 2px; color: #44584f; font-size: 11px; }
+.note-arriving { animation: stick-note .38s cubic-bezier(.23, .92, .37, 1.2) both; }
+
+@keyframes stick-note {
+  from { opacity: 0; transform: translateY(-18px) scale(.94) rotate(-5deg); }
+  to { opacity: 1; transform: rotate(var(--tilt)); }
+}
+
+.board-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.board-actions button { margin-top: 22px; background: #18332c; }
+
+@media (max-width: 690px) {
+  .guestbook-layout { grid-template-columns: minmax(0, 1fr); }
+  .chalkboard { min-height: 330px; }
+}
+
+@media (max-width: 430px) {
+  .page-header, .page-content { width: calc(100% - 32px); }
+  .chalkboard { padding: 20px 16px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-arriving { animation: none; }
+}

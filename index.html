@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182e49" />
+    <meta name="description" content="Snow 작업실의 칠판에 방명록을 남겨 보세요." />
+    <title>방명록 — Snow</title>
+    <script type="module" src="/src/guestbook.ts"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <a class="home-link" href="./snow.html">카메라 예제 <span aria-hidden="true">↗</span></a>
+      <span class="site-name">Snow</span>
+    </header>
+    <main class="page-content">
+      <h1>방명록</h1>
+      <p class="page-description">칠판에 한 장 붙이고 가세요.</p>
+
+      <div class="guestbook-layout">
+        <section class="composer" aria-labelledby="composer-title">
+          <h2 id="composer-title">메모 남기기</h2>
+          <form id="guestbook-form">
+            <fieldset id="composer-fields" disabled>
+              <label for="author">이름</label>
+              <input id="author" name="author" autocomplete="nickname" placeholder="이름이나 별명" maxlength="30" required />
+
+              <label for="message">하고 싶은 말</label>
+              <textarea id="message" name="message" rows="5" placeholder="여기에 메모를 남겨 주세요" maxlength="300" required></textarea>
+
+              <button type="submit" id="submit-note">작성하기</button>
+            </fieldset>
+          </form>
+          <p class="form-status" id="form-status" role="status"></p>
+        </section>
+
+        <section class="chalkboard" aria-labelledby="board-title">
+          <div class="board-header">
+            <h2 id="board-title">낙서 칠판</h2>
+          </div>
+          <p class="board-status" id="board-status" role="status">방명록을 불러오는 중이에요.</p>
+          <ul class="note-grid" id="notes" aria-label="방명록 목록" role="list"></ul>
+          <div class="board-actions">
+            <button type="button" id="reload-notes" hidden>다시 불러오기</button>
+            <button type="button" id="older-notes" hidden>이전 방명록 더 보기</button>
+          </div>
+        </section>
+      </div>
+      <noscript>방명록을 이용하려면 JavaScript를 켜 주세요.</noscript>
+    </main>
+  </body>
+</html>

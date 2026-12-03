@@ -1,0 +1,39 @@
+:root { font-family: Arial, Helvetica, sans-serif; color: #fff9f4; background: #20151a; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.donut-app { position: relative; width: 100%; height: 100%; height: 100dvh; overflow: hidden; touch-action: none; background: radial-gradient(ellipse at 50% 40%, #604452, #2c1c27 63%, #1a1118); }
+.donut-app::before { position: absolute; inset: 0; content: ''; opacity: .13; background-image: radial-gradient(#f6d5b8 1px, transparent 1px); background-size: 29px 29px; pointer-events: none; }
+.donut-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.camera-running .donut-video { display: block; }
+.donut-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,10,19,.6), transparent 22%, transparent 72%, rgba(28,10,19,.66)); pointer-events: none; }
+.donut-canvas { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.donut-header { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; padding: max(26px, env(safe-area-inset-top)) max(30px, env(safe-area-inset-right)) 0 max(30px, env(safe-area-inset-left)); pointer-events: none; }
+.donut-header > * { pointer-events: auto; }
+.donut-nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.donut-nav a { padding: 9px 13px; border: 1px solid rgba(255,239,232,.35); border-radius: 999px; background: rgba(46,22,31,.58); backdrop-filter: blur(12px); color: #fff9f4; font-size: 12px; font-weight: 700; text-decoration: none; }
+.donut-nav a:hover { background: rgba(93,45,61,.8); }
+.donut-title { text-align: right; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+.donut-title span, .donut-eyebrow { display: block; color: #f9c5d7; font-size: 10px; font-weight: 800; letter-spacing: .21em; }
+.donut-title h1 { margin: 7px 0 0; font-size: clamp(22px, 2.8vw, 38px); font-weight: 900; letter-spacing: -.065em; line-height: 1; }
+.donut-intro { position: absolute; z-index: 3; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 100px 20px 90px; background: rgba(22,11,18,.16); transition: opacity .35s, visibility .35s; }
+.camera-running .donut-intro { opacity: 0; visibility: hidden; pointer-events: none; }
+.donut-intro-card { min-width: 0; width: min(100%, 480px); padding: clamp(28px, 5vw, 48px); border: 1px solid rgba(255,215,211,.32); border-radius: 28px; background: rgba(41,20,31,.78); box-shadow: 0 24px 80px rgba(17,4,11,.28), inset 0 1px rgba(255,255,255,.07); backdrop-filter: blur(22px); text-align: center; }
+.donut-intro-card h2 { margin: 17px 0; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.065em; line-height: 1.18; }
+.donut-intro-card p { max-width: 365px; margin: 0 auto 26px; color: #f6dfe2; font-size: 14px; line-height: 1.72; word-break: keep-all; }
+.donut-intro-card button { display: inline-flex; align-items: center; justify-content: center; gap: 27px; min-width: 205px; height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #ffb8c8; color: #3a1b28; font: inherit; font-size: 15px; font-weight: 900; cursor: pointer; }
+.donut-intro-card button:hover:not(:disabled) { background: #ffd0db; }
+.donut-intro-card button:disabled { opacity: .65; cursor: wait; }
+.donut-intro-card button span { font-size: 21px; font-weight: 400; }
+.donut-intro-card small { display: block; margin-top: 17px; color: #c9a7af; font-size: 11px; }
+.donut-find { position: absolute; z-index: 2; left: 50%; top: 48%; display: none; width: max-content; max-width: 80%; padding: 12px 19px; border: 1px solid rgba(255,238,227,.28); border-radius: 999px; background: rgba(41,20,31,.46); backdrop-filter: blur(10px); font-size: 13px; text-align: center; transform: translate(-50%, -50%); pointer-events: none; }
+.camera-running .donut-find { display: block; }
+.body-visible .donut-find { display: none; }
+.donut-footer { position: absolute; z-index: 4; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 0 max(30px, env(safe-area-inset-right)) 0 max(30px, env(safe-area-inset-left)); pointer-events: none; }
+.donut-hint { max-width: 65%; color: #fff4ee; font-size: 12px; line-height: 1.55; text-shadow: 0 2px 8px #1a0c12; }
+.donut-hint span { display: block; color: #f6c6d0; }
+.donut-status { max-width: min(48vw, 360px); padding: 10px 14px; border: 1px solid rgba(255,231,231,.25); border-radius: 999px; background: rgba(41,20,31,.65); backdrop-filter: blur(12px); font-size: 12px; text-align: center; }
+.donut-status.error { border-color: rgba(255,137,137,.75); }
+@media (max-width: 740px) { .donut-header { flex-direction: column-reverse; gap: 16px; padding: max(20px, env(safe-area-inset-top)) 18px 0; } .donut-title { text-align: left; } .donut-nav a { padding: 8px 10px; font-size: 11px; } .donut-footer { flex-direction: column; align-items: flex-start; bottom: max(12px, env(safe-area-inset-bottom)); padding: 0 18px; } .donut-hint, .donut-status { max-width: 100%; } }
+@media (max-height: 560px) { .donut-intro { padding-top: 70px; padding-bottom: 55px; } .donut-intro-card { padding: 21px; } .donut-intro-card h2 { margin: 10px 0; font-size: 27px; } .donut-intro-card p { margin-bottom: 12px; font-size: 12px; } .donut-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .donut-intro { transition: none; } }
