@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#182e49" />
     <meta name="description" content="Snow 작업실의 칠판에 방명록을 남겨 보세요." />
     <title>방명록 — Snow</title>
-    <script type="module" crossorigin src="/Interactive_web_new/assets/guestbook-ChMIndXz.js"></script>
+    <script type="module" crossorigin src="/Interactive_web_new/assets/guestbook-DQ-YHi-R.js"></script>
     <link rel="modulepreload" crossorigin href="/Interactive_web_new/assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="/Interactive_web_new/assets/guestbook-DX6Vi-oC.css">
+    <link rel="stylesheet" crossorigin href="/Interactive_web_new/assets/guestbook-DC_EG7ox.css">
   </head>
   <body>
     <header class="page-header">
@@ -16,8 +17,63 @@
       <span class="site-name">Snow</span>
     </header>
     <main class="page-content">
-      <h1>방명록</h1>
-      <p class="page-description">칠판에 한 장 붙이고 가세요.</p>
+      <div class="page-intro">
+        <div>
+          <h1>방명록</h1>
+          <p class="page-description">칠판에 한 장 붙이고 가세요.</p>
+        </div>
+        <section class="cd-player" aria-label="CD 플레이어">
+          <button type="button" id="cd-toggle" class="cd-toggle" aria-expanded="false" aria-controls="cd-panel">
+            <span class="cd-disc" aria-hidden="true"></span>
+            <span class="cd-label">
+              <strong>CD 플레이어</strong>
+              <span id="cd-caption">Spotify 연결</span>
+            </span>
+            <span class="cd-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="cd-track" id="cd-track" hidden>
+            <img id="cd-cover" alt="" width="56" height="56" hidden />
+            <div>
+              <a id="cd-track-link" target="_blank" rel="noopener noreferrer"></a>
+              <span class="cd-explicit" id="cd-explicit" aria-label="청소년 이용불가" hidden>19</span>
+              <p id="cd-artist"></p>
+            </div>
+            <a class="cd-track-brand" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify 열기">
+              <img src="/Interactive_web_new/spotify-logo-white.png" alt="Spotify" width="76" />
+            </a>
+          </div>
+          <div id="cd-panel" class="cd-panel" hidden>
+            <p id="cd-status" class="cd-status" role="status"></p>
+            <div id="cd-connect-controls" class="cd-actions" hidden>
+              <button type="button" id="cd-connect">Spotify 연결</button>
+              <a id="cd-local-link" hidden>Spotify용 로컬 주소 열기</a>
+            </div>
+            <div id="cd-library" hidden>
+              <label for="cd-playlists">내 플레이리스트</label>
+              <select id="cd-playlists" disabled></select>
+              <div class="cd-actions">
+                <button type="button" id="cd-play" disabled>선택한 목록 재생</button>
+                <button type="button" id="cd-pause" disabled>일시정지</button>
+                <button type="button" id="cd-next" disabled>다음 곡</button>
+                <button type="button" id="cd-more" hidden>목록 더 불러오기</button>
+                <button type="button" id="cd-retry" hidden>다시 연결</button>
+              </div>
+              <a class="cd-link" id="cd-playlist-link" target="_blank" rel="noopener noreferrer" hidden>Spotify에서 목록 열기 ↗</a>
+            </div>
+            <footer class="cd-footer">
+              <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify 열기">
+                <img src="/Interactive_web_new/spotify-logo-white.png" alt="Spotify" width="76" />
+              </a>
+              <button type="button" id="cd-disconnect" hidden>연결 해제</button>
+            </footer>
+            <details class="cd-privacy">
+              <summary>Spotify 연결과 개인정보</summary>
+              <p>이 페이지는 Spotify의 플레이리스트와 재생 정보를 조회합니다. 로그인 토큰은 현재 브라우저 탭에 저장되며, Spotify 데이터를 방명록 DB에 저장하지 않습니다. 연결 해제를 누르면 탭에 저장된 Spotify 정보가 지워집니다.</p>
+              <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener noreferrer">Spotify 계정에서 앱 권한 관리 ↗</a>
+            </details>
+          </div>
+        </section>
+      </div>
 
       <div class="guestbook-layout">
         <section class="composer" aria-labelledby="composer-title">
