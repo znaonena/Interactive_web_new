@@ -68,6 +68,15 @@ GitHub 저장소의 **Settings → Pages → Build and deployment**에서 사용
 
 배포가 끝나면 실제 사이트에서도 3단계의 두 탭 테스트를 반복합니다. `Supabase 프로젝트 주소와 공개 키가 필요해요`가 뜨면 배포된 `index.html` 옆의 `guestbook-config.json`에 2단계의 두 값이 반영됐는지 확인합니다. `방명록 연결 설정을 확인해 주세요`가 뜨면 동일한 파일의 형식과 공개 키 종류를 확인합니다. 글이 저장되는데 다른 탭에 바로 나타나지 않으면 Supabase **Database → Publications → supabase_realtime**에 `guestbook_entries`가 포함되어 있는지 확인합니다. [Vite 정적 배포 문서](https://vite.dev/guide/static-deploy.html), [Supabase Realtime 문서](https://supabase.com/docs/guides/realtime/postgres-changes)
 
+## CD 플레이어와 Spotify 연결
+
+방명록 상단의 **CD 플레이어**를 누르고 Spotify에 로그인하면 이 브라우저에서 내 플레이리스트를 골라 재생할 수 있습니다.
+
+1. [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)에서 앱을 만들고 **Web API**와 **Web Playback SDK**를 선택합니다.
+2. 앱 설정의 **Redirect URIs**에 `https://znaonena.github.io/Interactive_web_new/`를 추가합니다. 로컬에서도 사용하려면 `http://127.0.0.1:5173/`도 등록하고 같은 주소에서 방명록을 엽니다. Vite가 다른 포트를 사용하면 등록한 주소의 포트도 맞춰 주세요. [Spotify Redirect URI 안내](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri)
+3. 앱 설정에 표시되는 공개용 **Client ID**를 [public/spotify-config.json](public/spotify-config.json)의 `clientId`에 넣고 다시 빌드해 게시합니다. GitHub Pages에서 PKCE 방식으로 로그인합니다. [Spotify PKCE 안내](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow)
+4. 공개 페이지에서 CD 플레이어를 눌러 로그인하고, 목록을 선택한 뒤 **선택한 목록 재생**을 누릅니다. 브라우저 재생에는 Premium이 필요합니다. 새 개발 모드 앱은 앱 소유자의 Premium과 최대 5명의 허용 사용자가 적용됩니다. 다른 계정으로 시험할 때는 앱의 **Users Management**에 해당 계정을 추가합니다. [Spotify 개발 모드 안내](https://developer.spotify.com/documentation/web-api/concepts/quota-modes), [재생 SDK 안내](https://developer.spotify.com/documentation/web-playback-sdk/tutorials/getting-started)
+
 ## 고무 인간
 
 얼굴 위에서 엄지와 검지로 Pinch 제스처를 취한 뒤 손을 이동하면 잡은 부분 주변만 부드러운 곡선으로 늘어납니다. 나머지 얼굴은 실시간 카메라 영상으로 제자리에 보이고, 손을 놓으면 변형된 부분이 탄성을 따라 돌아갑니다. 손가락이 얼굴을 가리는 현상을 줄이기 위해 Pinch 직전의 얼굴 영상을 잡은 지점 주변에만 사용합니다. 마우스나 터치로 얼굴을 드래그해 시험할 수도 있습니다. 얼굴과 손은 MediaPipe Face Landmarker 및 Hand Landmarker로 추적하며, 가능하면 Worker에서 인식합니다.
